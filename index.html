@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Get well soon, Unnati — With love, Arnav</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Comfortaa:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --pink:#ffdfe6;
+    --cream:#fff5e6;
+    --accent:#ff7aa2;
+    --card-width:920px;
+    --card-radius:28px;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    background:linear-gradient(180deg,#f7f0f4 0%, #fbf6f2 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: 'Comfortaa', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  .card {
+    position:relative;
+    width: min(94vw, var(--card-width));
+    aspect-ratio: 16 / 10;
+    border-radius: var(--card-radius);
+    overflow:hidden;
+    box-shadow: 0 22px 48px rgba(0,0,0,0.15);
+    background:
+      radial-gradient(1200px 400px at 10% 20%, rgba(255,182,193,0.06), transparent 15%),
+      radial-gradient(800px 350px at 95% 80%, rgba(255,240,220,0.06), transparent 14%),
+      linear-gradient(135deg, var(--pink) 0%, var(--cream) 100%);
+    padding:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.03), transparent 10%),
+                      linear-gradient(90deg, rgba(255,255,255,0.02), rgba(0,0,0,0.01));
+    mix-blend-mode: overlay;
+  }
+
+  /* Layout inside card: left for photo, right for text */
+  .content {
+    position:relative;
+    width:100%;
+    height:100%;
+    display:flex;
+    gap:28px;
+    align-items:center;
+    justify-content:center;
+    z-index:5;
+  }
+
+  .left, .right {
+    flex:1 1 0;
+    min-width:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* Photo holder */
+  .photo-wrap {
+    width:min(42%, 360px);
+    aspect-ratio: 3/4;
+    border-radius:20px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,246,246,0.3));
+    box-shadow: 0 12px 30px rgba(107,44,65,0.08);
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border: 3px solid rgba(255,255,255,0.5);
+    backdrop-filter: blur(4px);
+  }
+
+  .photo {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    filter: saturate(1.02);
+  }
+
+  /* Text area */
+  .message {
+    text-align:left;
+    padding: 16px 18px;
+    border-radius:16px;
+    color: #6b2b3a;
+    max-width:560px;
+  }
+  .greeting {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(34px, 5.2vw, 62px);
+    color: #611a37;
+    margin: 0 0 6px 0;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.28), 0 8px 22px rgba(107,44,65,0.1);
+  }
+  .sub {
+    font-size: clamp(14px, 1.8vw, 18px);
+    color: #4a2d34;
+    margin-top:6px;
+    line-height:1.45;
+    opacity:0.95;
+  }
+  .signature {
+    display:block;
+    margin-top:18px;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(22px,3.6vw,32px);
+    color: var(--accent);
+    text-shadow: 0 6px 18px rgba(255,122,162,0.12);
+  }
+
+  /* Decorative layers (hearts, roses, sparkles) */
+  .bokeh, .roses, .sparkles {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+
+  /* heart bokeh */
+  .heart { position:absolute; width:100px; height:90px; transform-origin:center; opacity:0.75; filter: blur(12px) saturate(1.05); mix-blend-mode: screen; animation: floatSlow linear infinite; }
+  @keyframes floatSlow {
+    from { transform: translateY(0) rotate(-6deg) scale(1); opacity:0.75; }
+    50% { transform: translateY(-18px) rotate(6deg) scale(1.04); opacity:0.92; }
+    to { transform: translateY(0) rotate(-6deg) scale(1); opacity:0.75; }
+  }
+
+  /* Sparkles */
+  .spark { position:absolute; width:10px; height:10px; opacity:0.95; filter: drop-shadow(0 0 6px rgba(255,230,240,0.8)); animation: twinkle 2.6s linear infinite, drift var(--drift) ease-in-out infinite; }
+  @keyframes twinkle { 0% { transform: scale(0.6); opacity:0.18;} 50% { transform: scale(1.0); opacity:1;} 100% { transform: scale(0.6); opacity:0.18;} }
+  @keyframes drift { 0% { transform: translateY(0) translateX(0);} 50% { transform: translateY(-14px) translateX(6px);} 100% { transform: translateY(0) translateX(0);} }
+
+  /* Roses: bloom + rotate + gentle fly/float */
+  .rose {
+    position:absolute;
+    width:140px;
+    height:140px;
+    opacity:0.98;
+    transform-origin:center;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,0.07));
+    animation: bloomRotateFly 9s cubic-bezier(.24,.9,.24,.9) infinite;
+    will-change: transform, opacity;
+  }
+  @keyframes bloomRotateFly {
+    0%   { transform: scale(0.45) rotate(-8deg) translateY(0) translateX(0); opacity:0; }
+    12%  { opacity:1; }
+    40%  { transform: scale(1.03) rotate(8deg) translateY(-10px) translateX(6px); }
+    65%  { transform: scale(0.98) rotate(-6deg) translateY(8px) translateX(-6px); }
+    100% { transform: scale(1) rotate(0deg) translateY(0) translateX(0); opacity:1; }
+  }
+  /* Variation helpers (stagger delays & speed) */
+  .rose.r1 { animation-duration:9s; animation-delay:0s; }
+  .rose.r2 { animation-duration:10.4s; animation-delay:0.9s; }
+  .rose.r3 { animation-duration:8.6s; animation-delay:0.5s; }
+  .rose.r4 { animation-duration:11s; animation-delay:1.3s; }
+  .rose.r5 { animation-duration:12s; animation-delay:0.2s; }
+
+  /* small screens */
+  @media (max-width:720px){
+    .content{ flex-direction:column; gap:18px; padding:0 6px; }
+    .left, .right{ width:100%; }
+    .photo-wrap{ width:64%; aspect-ratio: 3/4; }
+    .message{ text-align:center; padding:6px 6px; }
+    .greeting{ text-align:center; }
+  }
+
+  /* Audio controls */
+  .audio-controls {
+    margin-top:14px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    font-size:13px;
+    color:#6b2b3a;
+  }
+  .btn {
+    background: linear-gradient(180deg, #fff, #ffeef4);
+    border:1px solid rgba(255,122,162,0.14);
+    color:#7c2c46;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow: 0 8px 18px rgba(107,44,65,0.05);
+  }
+  .btn:active{ transform: translateY(1px); }
+</style>
+</head>
+<body>
+  <main class="card" role="img" aria-label="Romantic get well soon card for Unnati with roses and glowing hearts">
+    <!-- Decorative hearts (bokeh) -->
+    <div class="bokeh" aria-hidden="true">
+      <div class="heart" style="left:6%; top:18%; width:140px; height:120px; animation-duration:9s; transform:rotate(-14deg); opacity:0.82;">
+        <svg viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#ffd1da" stop-opacity="0.95"/>
+              <stop offset="1" stop-color="#ff96b6" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <path d="M23.6 2c-2.5 0-4.3 1.7-5.6 3.3-1.3-1.6-3-3.3-5.6-3.3C6.1 2 3 6 3 10.7 3 18 16 26.3 16 26.3S29 18 29 10.7C29 6 25.9 2 23.6 2z"
+                fill="url(#g1)"/>
+        </svg>
+      </div>
+      <div class="heart" style="left:72%; top:10%; width:110px; height:95px; animation-duration:11s; transform:rotate(8deg); opacity:0.6;">
+        <svg viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg">
+          <path d="M23.6 2c-2.5 0-4.3 1.7-5.6 3.3-1.3-1.6-3-3.3-5.6-3.3C6.1 2 3 6 3 10.7 3 18 16 26.3 16 26.3S29 18 29 10.7C29 6 25.9 2 23.6 2z"
+                fill="#ffd6e0" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Roses (blooming, rotating, floating/flying) -->
+    <div class="roses" aria-hidden="true">
+      <div class="rose r1" style="left:-12px; top:-18px; transform:scale(1.05) rotate(-14deg);">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(60,60)">
+            <path d="M-10 20 C-34 38 -54 28 -58 8 C-44 16 -22 18 -10 20" fill="#c8e6d5" opacity="0.9"/>
+            <path d="M10 22 C34 40 54 30 58 10 C44 18 22 20 10 22" fill="#c8e6d5" opacity="0.9"/>
+            <g fill="#ff9fb6">
+              <ellipse rx="22" ry="26" transform="rotate(0)" />
+              <ellipse rx="20" ry="22" transform="rotate(18)" />
+              <ellipse rx="18" ry="20" transform="rotate(-20)" />
+              <ellipse rx="14" ry="16" transform="rotate(36)" fill="#ff6f97"/>
+              <ellipse rx="10" ry="12" transform="rotate(-6)" fill="#ff5f8b"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="rose r2" style="right:-6px; top:-14px; transform:scale(1.02) rotate(8deg);">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(60,62)">
+            <path d="M-8 18 C-30 34 -48 26 -52 8 C-40 16 -20 18 -8 18" fill="#cfeadf" opacity="0.92"/>
+            <g fill="#ffd0dd">
+              <ellipse rx="20" ry="24"/>
+              <ellipse rx="17" ry="20" transform="rotate(16)"/>
+              <ellipse rx="15" ry="18" transform="rotate(-16)"/>
+              <ellipse rx="12" ry="14" transform="rotate(32)" fill="#ff8fb0"/>
+              <ellipse rx="9" ry="10" transform="rotate(-6)" fill="#ff6f92"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="rose r3" style="left:-20px; bottom:-10px; transform:scale(0.9) rotate(6deg);">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(58,58)">
+            <path d="M-8 18 C-30 32 -50 26 -54 8 C-40 18 -22 18 -8 18" fill="#d3eddc" opacity="0.92"/>
+            <g fill="#ffd6e3">
+              <ellipse rx="18" ry="22"/>
+              <ellipse rx="16" ry="18" transform="rotate(18)"/>
+              <ellipse rx="13" ry="16" transform="rotate(-22)"/>
+              <ellipse rx="10" ry="12" transform="rotate(32)" fill="#ff7fac"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="rose r4" style="right:-18px; bottom:-8px; transform:scale(0.96) rotate(-10deg);">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(62,62)">
+            <path d="M-6 16 C-28 32 -46 26 -50 8 C-36 18 -20 18 -6 16" fill="#cfeadf" opacity="0.9"/>
+            <g fill="#ffcbd8">
+              <ellipse rx="20" ry="24"/>
+              <ellipse rx="17" ry="20" transform="rotate(20)"/>
+              <ellipse rx="14" ry="16" transform="rotate(-18)"/>
+              <ellipse rx="11" ry="12" transform="rotate(34)" fill="#ff89ab"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- extra flying rose (slightly inward so it looks like flying) -->
+      <div class="rose r5" style="left:58%; top:6%; width:120px; height:120px; transform:translateX(6px) scale(0.98) rotate(6deg);">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(60,60)">
+            <path d="M-8 18 C-28 34 -46 26 -50 8 C-36 18 -20 18 -8 18" fill="#dff8ee" opacity="0.92"/>
+            <g fill="#ffd6e8">
+              <ellipse rx="18" ry="22"/>
+              <ellipse rx="16" ry="18" transform="rotate(14)"/>
+              <ellipse rx="13" ry="16" transform="rotate(-20)"/>
+              <ellipse rx="10" ry="12" transform="rotate(32)" fill="#ff93b0"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- floating sparkles -->
+    <div class="sparkles" aria-hidden="true">
+      <svg class="spark" style="left:22%; top:30%; --drift: 6s; animation-duration:2.6s;" viewBox="0 0 20 20">
+        <polygon points="10,1 12.2,7.3 19,7.8 13.6,11.9 15.2,18 10,14.5 4.8,18 6.4,11.9 1,7.8 7.8,7.3"
+                 fill="#fff6fb" stroke="#ffd7e5" stroke-width="0.4"/>
+      </svg>
+      <svg class="spark" style="left:62%; top:44%; --drift: 5.5s; animation-duration:2.2s;" viewBox="0 0 20 20">
+        <polygon points="10,1 12.2,7.3 19,7.8 13.6,11.9 15.2,18 10,14.5 4.8,18 6.4,11.9 1,7.8 7.8,7.3"
+                 fill="#fffefc" stroke="#ffe6ef" stroke-width="0.35"/>
+      </svg>
+      <svg class="spark" style="left:52%; top:22%; --drift: 5.8s; animation-duration:2.9s;" viewBox="0 0 20 20">
+        <polygon points="10,1 12.2,7.3 19,7.8 13.6,11.9 15.2,18 10,14.5 4.8,18 6.4,11.9 1,7.8 7.8,7.3"
+                 fill="#fff8fb" stroke="#ffdfe9" stroke-width="0.35"/>
+      </svg>
+    </div>
+
+    <!-- Main content: left = photo, right = message + audio controls -->
+    <div class="content" role="presentation">
+      <div class="left">
+        <div class="photo-wrap" title="Photo of Unnati">
+          <img id="photo" class="photo" alt="Photo of Unnati" src="unnati.jpeg" />
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="message" aria-live="polite">
+          <h1 class="greeting">Get well soonnn, Unnatiii</h1>
+          <p class="sub"> GET WELL SOON BROOO, I was feeling lonely today cuz you didn't came so i wish tum jaldi theek ho jao :) hehe</p>
+          <span class="signature">— With love, Arnav</span>
+
+          <div class="audio-controls" style="margin-top:12px;">
+            <button id="playBtn" class="btn" title="Play / Pause">Play</button>
+            <button id="muteBtn" class="btn" title="Mute / Unmute">Mute</button>
+            <div style="flex:1"></div>
+          </div>
+
+          <div style="margin-top:8px;">
+            <audio id="bgAudio" loop preload="auto" src="yellow.mp3"></audio>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+<script>
+  const bgAudio = document.getElementById('bgAudio');
+  const playBtn = document.getElementById('playBtn');
+  const muteBtn = document.getElementById('muteBtn');
+
+  // Autoplay audio on load (user interaction may be required by browser)
+  window.addEventListener('load', () => {
+    bgAudio.play().catch(() => {
+      // Autoplay might be blocked; update button accordingly
+      playBtn.textContent = 'Play';
+    });
+  });
+
+  playBtn.addEventListener('click', () => {
+    if (bgAudio.paused) {
+      bgAudio.play().then(() => playBtn.textContent = 'Pause').catch(() => {});
+    } else {
+      bgAudio.pause();
+      playBtn.textContent = 'Play';
+    }
+  });
+
+  muteBtn.addEventListener('click', () => {
+    bgAudio.muted = !bgAudio.muted;
+    muteBtn.textContent = bgAudio.muted ? 'Unmute' : 'Mute';
+  });
+
+  bgAudio.addEventListener('play', () => playBtn.textContent = 'Pause');
+  bgAudio.addEventListener('pause', () => playBtn.textContent = 'Play');
+
+</script>
+</body>
+</html>
